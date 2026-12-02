@@ -131,7 +131,8 @@ h2 { font-family: var(--mostra); font-size: 2.1rem; line-height: 1.1; color: var
 .scrivimi p { max-width: 60ch; }
 .scrivimi .posta { font-size: clamp(1.45rem, 5.8vw, 2rem); overflow-wrap: anywhere; }
 
-footer { border-top: 1px solid var(--linea); padding: 1.6rem 1.25rem 2.5rem; text-align: center; color: var(--cremisi); font-size: 1.15rem; }
+footer { border-top: 1px solid var(--linea); padding: 1.6rem 1.25rem 2.5rem; display: grid; justify-items: center; gap: 1.1rem; text-align: center; color: var(--cremisi); font-size: 1.15rem; }
+footer .riserbo { max-width: 36rem; line-height: 1.45; text-wrap: balance; }
 </style>
 </head>
 <body>
@@ -262,6 +263,9 @@ footer { border-top: 1px solid var(--linea); padding: 1.6rem 1.25rem 2.5rem; tex
   </section>
 </main>
 
-<footer>© 2026 <span class="ade">ADE 444</span></footer>
+<footer>
+  <p class="riserbo">Questo sito non usa cookie e non ti chiede dati. Lo ospita GitHub, che registra l’indirizzo di rete di chi lo visita, per ragioni di sicurezza.</p>
+  <p>© 2026 <span class="ade">ADE 444</span></p>
+</footer>
 </body>
 </html>
