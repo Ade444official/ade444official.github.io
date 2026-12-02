@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADE 444 · The Deep Underground</title>
+<meta name="description" content="I libri di ADE 444: storia antica, storia delle religioni, esoterismo, occultismo.">
+<meta name="theme-color" content="#0c0101">
+<link rel="icon" type="image/png" sizes="64x64" href="icona-64.png">
+<link rel="apple-touch-icon" href="icona-180.png">
+<!-- Per quando il collegamento al sito viene condiviso: titolo, descrizione e immagine.
+     L'indirizzo è quello delle pagine su GitHub: da cambiare quando ci sarà il dominio. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ADE 444">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="ADE 444 · The Deep Underground">
+<meta property="og:description" content="I libri di ADE 444: storia antica, storia delle religioni, esoterismo, occultismo.">
+<meta property="og:url" content="https://ade444official.github.io/">
+<meta property="og:image" content="https://ade444official.github.io/hades-the-deep-underground.jpg">
+<meta property="og:image:width" content="988">
+<meta property="og:image:height" content="988">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* Caratteri: Manufacturing Consent (il nome e i titoli); per tutto il resto Grenze Gotisch,
+   con le maiuscole di Pirata One, che nei nomi si leggono meglio (M, N, H, I); la V resta di Grenze, perché quella di Pirata sembra una U.
+   Licenza SIL Open Font License 1.1 (testi nei file OFL-*.txt).
+   Stanno nella cartella del sito: la pagina non chiama nessun altro servizio. */
+@font-face { font-family: "Manufacturing Consent"; src: url("manufacturing-consent-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lettura gotica"; src: url("grenze-gotisch-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lettura gotica"; src: url("pirata-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0041-0055, U+0057-005A, U+00C0-00DE; }
+
+/* Un solo mondo visivo: il nero dell'immagine e i rossi del suo fuoco, tutto in gotico.
+   Il nome porta il fuoco, dal chiaro della fiamma al rosso della brace; il resto sta nelle altre sfumature.
+   L'immagine apre la pagina così com'è; sotto, il nome al centro, poi una colonna di lettura a sinistra. */
+:root {
+  color-scheme: dark;
+  --nero: #0c0101;        /* il bordo basso dell'immagine */
+  --sangue: #190505;      /* il rosso più scuro dell'immagine: il fondo del riquadro */
+  --linea: #3a0d0a;       /* i fili scuri */
+  --fuoco-alto: #f7823f;  /* la punta della fiamma */
+  --fuoco: #ee5226;       /* il fuoco alla base dell'immagine: il nome, i titoli dei libri */
+  --fuoco-basso: #b9261a; /* la brace sotto la fiamma */
+  --brace: #e8573c;       /* il rosso da leggere: i testi */
+  --cremisi: #e4413f;     /* un rosso più freddo: la riga sotto il nome, il menu, le note */
+  --cupo: #c9301d;        /* il rosso scuro: il verso sulla soglia, i titoli di sezione, i fili */
+  --velo: rgba(12, 1, 1, 0.93);   /* il nero della pagina, appena trasparente: il fondo del menu */
+  --mostra: "Manufacturing Consent", "Old English Text MT", "Luminari", Georgia, serif;
+  --lettura: "Lettura gotica", "Old English Text MT", "Luminari", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--nero); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--nero);
+  color: var(--brace);
+  font-family: var(--lettura);
+  font-size: 1.4rem;
+  line-height: 1.5;
+  font-synthesis: none;   /* il gotico non ha corsivo né neretto: niente imitazioni */
+}
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { font-weight: 400; }
+i, cite { font-style: normal; color: var(--fuoco); }   /* i titoli delle opere si distinguono per il colore */
+a { color: var(--fuoco); text-decoration-color: var(--cupo); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--fuoco-alto); }
+a:focus-visible { outline: 2px solid var(--fuoco-alto); outline-offset: 4px; }
+.ade { font-family: var(--mostra); }   /* il nome sta sempre nella stessa scrittura */
+
+.apertura { display: grid; justify-items: center; gap: 1.75rem; padding-bottom: 1rem; scroll-margin-top: 4.5rem; }
+.apertura img { display: block; width: min(988px, 100%); height: auto; }
+.apertura .nome { display: grid; gap: 0.6rem; justify-items: center; padding: 0 1.25rem; text-align: center; }
+.apertura h1 { font-family: var(--mostra); font-size: clamp(3.6rem, 21vw, 7.5rem); line-height: 1.15; color: var(--fuoco); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .apertura h1 { background: linear-gradient(180deg, var(--fuoco-alto) 10%, var(--fuoco) 50%, var(--fuoco-basso) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
+@media (forced-colors: active) { .apertura h1 { background: none; color: CanvasText; } }
+.apertura .chi { color: var(--cremisi); font-size: 1.5rem; line-height: 1.4; max-width: 38rem; }
+.apertura .chi span { display: block; text-wrap: balance; }
+/* la soglia: il verso sta sopra l'immagine, come nel poema sta scritto «al sommo d'una porta» (Inferno III, 11).
+   Il fondo è la volta della grotta: è larga quanto l'immagine e le sta attaccata, perché in basso
+   si scioglie nel suo bordo alto e le due combaciano a ogni larghezza. */
+.soglia { width: min(988px, 100%); min-width: 0; min-height: max(8.6rem, min(240px, 24.3vw)); margin-bottom: calc(-1.75rem - 1px); display: grid; gap: 0.2rem; justify-items: center; align-content: start; padding: 0.9rem 1.25rem 0; text-align: center; background: var(--nero) url("soglia-grotta.jpg") center bottom / 100% auto no-repeat; text-shadow: 0 0 0.5em var(--nero), 0 0 0.2em var(--nero), 0 1px 2px #000; }
+.soglia blockquote { margin: 0; color: var(--fuoco); font-size: clamp(1.45rem, 5.2vw, 2.1rem); line-height: 1.25; text-wrap: balance; }
+
+main { width: min(52rem, 100%); margin: 0 auto; padding: 4rem 1.25rem 4.5rem; display: grid; gap: 4.5rem; }
+/* il menu: resta in alto mentre si scorre; sul telefono le voci stanno al centro */
+.menu { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.2rem 1.5rem; padding: 0.3rem 1.25rem; background: var(--velo); border-bottom: 1px solid var(--linea); font-size: 1.2rem; line-height: 1.3; }
+.menu ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin: 0; padding: 0; list-style: none; }
+.menu a { display: inline-block; padding: 0.5rem 0; color: var(--cremisi); text-decoration: none; }
+.menu a:hover, .menu a:focus-visible { color: var(--fuoco-alto); }
+.menu .marchio { font-family: var(--mostra); font-size: 1.35rem; color: var(--fuoco); }
+@media (max-width: 36rem) {
+  .menu { justify-content: center; }
+  .menu .marchio { display: none; }
+  .menu ul { justify-content: center; gap: 0 1.2rem; }
+}
+.sezione { display: grid; gap: 1.8rem; scroll-margin-top: 4.5rem; }
+.prosa { display: grid; gap: 0.9rem; max-width: 64ch; }
+.prosa .grande { font-size: 1.7rem; line-height: 1.3; text-wrap: balance; }
+.prosa .entra { padding-top: 0.4rem; }
+.prosa .entra a { font-size: 1.6rem; text-decoration-thickness: 2px; }   /* la porta del forum */
+.prosa h3 { margin-top: 1.1rem; font-size: 1.3rem; color: var(--cupo); }   /* i titoletti di «Chi è Ade» */
+.altrove { display: grid; gap: 0.2rem; }
+.canali { display: flex; flex-wrap: wrap; gap: 0 2rem; margin: 0; padding: 0; list-style: none; font-size: 1.5rem; }
+.canali a { display: inline-block; padding: 0.4rem 0; }
+h2 { font-family: var(--mostra); font-size: 2.1rem; line-height: 1.1; color: var(--cupo); }
+.dove { color: var(--cremisi); font-size: 1.15rem; line-height: 1.4; }
+
+.libri { display: grid; gap: 3rem; }
+.libro { border-top: 1px solid var(--cupo); padding-top: 1.4rem; display: grid; gap: 1.5rem 2rem; }
+.libro.con-copertina { grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr); align-items: start; }
+.libro .copertina { display: block; width: 100%; height: auto; margin-top: 0.35rem; box-shadow: 0 0 0 1px var(--linea), 0 14px 30px rgba(0, 0, 0, 0.55); }
+.libro .scheda { display: grid; gap: 0.6rem; align-content: start; min-width: 0; }
+@media (max-width: 35rem) {
+  .libro.con-copertina { grid-template-columns: minmax(0, 1fr); }
+  .libro .copertina { width: min(11rem, 60%); }
+}
+.libro h3 { font-family: var(--mostra); font-size: clamp(2.3rem, 7.6vw, 3.2rem); line-height: 1.08; color: var(--fuoco); text-wrap: balance; }
+.libro .sotto { font-size: 1.6rem; line-height: 1.25; color: var(--cremisi); text-wrap: balance; }
+.libro .testo { display: grid; gap: 0.8rem; max-width: 64ch; padding-top: 0.4rem; }
+.libro .attacco { font-size: 1.7rem; line-height: 1.3; text-wrap: balance; }
+.libro .dati { color: var(--cremisi); font-size: 1.2rem; }
+.libro .compra { color: var(--cremisi); font-size: 1.2rem; padding-top: 0.3rem; }
+.libro .compra a { font-size: 1.45rem; text-decoration-thickness: 2px; }
+.libro.arrivo { border-top-color: var(--linea); }
+.libro.arrivo h3 { font-size: clamp(1.8rem, 5.6vw, 2.3rem); }
+.libro.arrivo .sotto { font-size: 1.35rem; }
+
+.scrivimi { background: var(--sangue); border-left: 3px solid var(--cupo); padding: 1.75rem 1.5rem 1.9rem; gap: 0.9rem; }
+.scrivimi p { max-width: 60ch; }
+.scrivimi .posta { font-size: clamp(1.45rem, 5.8vw, 2rem); overflow-wrap: anywhere; }
+
+footer { border-top: 1px solid var(--linea); padding: 1.6rem 1.25rem 2.5rem; text-align: center; color: var(--cremisi); font-size: 1.15rem; }
+</style>
+</head>
+<body>
+<nav class="menu" aria-label="Sezioni del sito">
+  <a class="marchio" href="#inizio">ADE 444</a>
+  <ul>
+    <li><a href="#libri">Libri</a></li>
+    <li><a href="#chi-e-ade">Chi è Ade</a></li>
+    <li><a href="#forum">Forum</a></li>
+    <li><a href="#scrivimi">Scrivimi</a></li>
+  </ul>
+</nav>
+<header class="apertura" id="inizio">
+  <figure class="soglia">
+    <blockquote><p>Lasciate ogne speranza, voi ch’intrate</p></blockquote>
+    <figcaption class="dove">Dante · <cite>Inferno</cite>, canto terzo, verso 9</figcaption>
+  </figure>
+  <img src="hades-the-deep-underground.jpg" width="988" height="988"
+       alt="Una grande figura incappucciata, senza volto, davanti a un cielo grigio, fra le rovine; in basso un uomo di spalle, con un cappello e un bastone, davanti alle fiamme. Sull’immagine le scritte «Hades» e «The Deep Underground».">
+  <div class="nome">
+    <h1>ADE 444</h1>
+    <p class="chi"><span>Storia antica, storia delle religioni, esoterismo, occultismo.</span> <span>Guardiamo oltre il velo, nel profondo, dove pochi osano.</span></p>
+  </div>
+</header>
+
+<main>
+  <section class="sezione" id="libri" aria-labelledby="t-libri">
+    <h2 id="t-libri">Libri</h2>
+    <div class="libri">
+      <article class="libro con-copertina">
+        <img class="copertina" src="helena-blavatsky.jpg" width="640" height="960"
+             alt="Copertina del libro «Helena Blavatsky. La Madame Svelata», di ADE 444: il titolo in lettere chiare su fondo grigio scuro.">
+        <div class="scheda">
+        <p class="dove">Saggio storico-critico</p>
+        <h3>Helena Blavatsky</h3>
+        <p class="sotto">La Madame Svelata</p>
+        <div class="testo">
+          <p>Helena Petrovna Blavatsky (1831-1891) fondò la Società Teosofica e scrisse <i>La Dottrina Segreta</i>. Per chi la seguiva era un’iniziata dei Maestri del Tibet, e nel 1885 il rapporto della Society for Psychical Research la definì un’impostora.</p>
+          <p>Il libro ne ricostruisce la vita sulle fonti, con le note: l’infanzia nella Russia degli zar, i «vent’anni oscuri» dei viaggi fra Egitto e Tibet, i «Maestri» Morya e Koot Hoomi, lo scandalo di Adyar e il Rapporto Hodgson, le fonti della <i>Dottrina Segreta</i>, il confronto con Joseph Smith, l’eredità nel Novecento, dall’arte astratta all’ariosofia. Non assolve e non condanna.</p>
+          <p class="dati">Sedici capitoli, con cronologia, appendice biografica dei personaggi e bibliografia ragionata.</p>
+          <p class="compra"><a href="https://amzn.eu/d/0bimMHPA" rel="noopener">Vedi il libro su Amazon</a> · cartaceo ed eBook Kindle</p>
+        </div>
+        </div>
+      </article>
+
+      <article class="libro con-copertina">
+        <img class="copertina" src="la-fabbrica-di-satana.jpg" width="640" height="960"
+             alt="Copertina del libro «La Fabbrica di Satana. Come le religioni hanno costruito il Male», di ADE 444: il titolo in lettere dorate su fondo nero, e al centro una piramide fra le colonne, con un grande serpente in primo piano.">
+        <div class="scheda">
+        <p class="dove">Collana «La Fabbrica» · Primo volume</p>
+        <h3>La Fabbrica di Satana</h3>
+        <p class="sotto">Come le religioni hanno costruito il Male</p>
+        <div class="testo">
+          <p class="attacco">E se il diavolo non fosse mai esistito come ce l’hanno raccontato?</p>
+          <p>Corna, zoccoli, fuoco: l’immagine del Male che conosciamo sembra eterna. Eppure quel volto ha una data di nascita, ed è il risultato di un’operazione precisa, ripetuta nei secoli ogni volta che un potere religioso ha incontrato una divinità scomoda: la sua funzione trasformata in colpa, il suo nome in insulto, la sua immagine nel volto di un mostro.</p>
+          <p><i>La Fabbrica di Satana</i> segue le tracce di questa costruzione attraverso i millenni e le culture. Dal serpente sulla fronte del faraone al dio Set, da Lilith a Pan, da Prometeo a Quetzalcóatl, fino all’Europa della peste nera, dove il diavolo che ancora oggi riconosciamo prende la sua forma definitiva: un unico gesto, applicato ovunque, che ha sepolto sotto il nome del nemico interi pantheon di dèi dimenticati.</p>
+          <p>Ma questo libro non pretende di dettare nuove verità. Con una bussola sempre esplicita tra ciò che è documentato e ciò che è ipotesi, <span class="ade">ADE 444</span> propone la propria ricerca come un invito a guardare: a rimettere in discussione ciò che ci è stato insegnato a temere, e a cercare, sotto la maschera di ogni nemico, il volto dimenticato dell’origine.</p>
+          <p>Un saggio di storia delle religioni, esoterismo e simbologia, per chi non si accontenta della versione ricevuta.</p>
+          <p class="dati">206 pagine a colori, con le pagine «Appunti», dove chi legge scrive i propri pensieri, le proprie note, i propri dubbi. Uscito il 7 settembre 2026.</p>
+          <p class="compra"><a href="https://amzn.eu/d/052iUpQv" rel="noopener">Vedi il libro su Amazon</a> · cartaceo</p>
+        </div>
+        </div>
+      </article>
+
+      <article class="libro arrivo">
+        <div class="scheda">
+        <p class="dove">In lavorazione · Secondo volume</p>
+        <h3>La Fabbrica delle Peccatrici</h3>
+        <p class="sotto">Dalla consacrata alla prostituta: come le religioni hanno trasformato le donne</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sezione" id="chi-e-ade" aria-labelledby="t-chi">
+    <h2 id="t-chi">Chi è Ade</h2>
+    <div class="prosa">
+      <p><span class="ade">ADE 444</span> è un autore e ricercatore indipendente. Studia la storia antica, la storia delle religioni, l’esoterismo e l’occultismo, e scrive saggi costruiti sulle fonti.</p>
+
+      <h3 class="dove">Da dove viene</h3>
+      <p>La curiosità per la storia è nata alle scuole medie, grazie a un’insegnante di chimica, fisica e matematica che gli ha insegnato a capire: da lei è partito tutto. Una sua collega ripeteva che «non c’è geografia senza storia», e così, dai luoghi, è arrivato ai protagonisti, studiati uno per uno.</p>
+      <p>Dante lo affascina da sempre, e l’<i>Inferno</i> più di tutto: leggendolo non era un lettore, era là dentro, e guardava con le parole di Dante quello che lui descriveva.</p>
+      <p>Più tardi, vivendo fra persone di molte confessioni, ha voluto capire chi fosse davvero Cristo e chi fosse davvero Dio. Ha letto anche gli autori condannati come eretici, e ha cominciato a vedere che c’era dell’altro, oltre a quello che insegnava la Chiesa, e quanta strada restava da salire. Intorno al 2020 è entrato fino in fondo in questo mondo: la storia delle religioni, l’esoterismo, la storia antica, l’Egitto. A dargli la spinta fu una grande famiglia, con un indizio di una parola sola: Elohim.</p>
+
+      <h3 class="dove">Come lavora</h3>
+      <p>Parte sempre dal dubbio, perché pensa che la verità non sia assoluta e non appartenga a nessuno. Quello che gli viene raccontato non lo dà per scontato: va a cercare, nei libri e in rete, e mette le fonti a confronto. Guarda la singola parola, come è nata, che cosa voleva dire e come è cambiata nel tempo. Con le date fa lo stesso, soprattutto con quelle storiche: non le prende per buone, va a vedere da dove vengono e se reggono. E scava finché non tocca quello che può sembrare la verità, sapendo che non è quella assoluta.</p>
+      <p>Per questo nei suoi libri tiene distinto ciò che è documentato da ciò che è ipotesi.</p>
+
+      <h3 class="dove">Che cosa chiede a chi legge</h3>
+      <p>Una cosa: portarsi via il dubbio, anche su quello che scrive lui, perché lo stesso fa con se stesso. Vorrebbe che ogni lettore facesse sua la crescita, con un pensiero critico e autocritico, e che imparasse ad aprire la mente: togliersi i paraocchi, buttare giù i muri e i dogmi, perché da lì cominciano la ricerca e una discussione sana. Senza la presunzione di sapere, che non ha nemmeno lui.</p>
+
+      <h3 class="dove">A che cosa lavora</h3>
+      <p>Ha scritto <i>Helena Blavatsky. La Madame Svelata</i> e <i>La Fabbrica di Satana</i>. Adesso sta costruendo «La Fabbrica»: <i>La Fabbrica di Satana</i> è l’introduzione a tutto ciò che viene dopo, <i>La Fabbrica delle Peccatrici</i> è in lavorazione, <i>La Fabbrica delle Streghe</i> chiuderà il cerchio.</p>
+      <p>Poi continuerà a scrivere e a fare ricerca, e ha altri progetti già avviati, anche lontani dal saggio: una mente creativa, ma basata sugli studi.</p>
+      <p>Su YouTube cura il canale <a href="https://www.youtube.com/@ADE_444" rel="noopener me"><span class="ade">ADE 444</span></a>, «dal profondo degli inferi».</p>
+    </div>
+    <div class="altrove">
+      <p class="dove">Lo trovi anche su</p>
+      <ul class="canali">
+        <li><a href="https://www.instagram.com/_ade_444/" rel="noopener me">Instagram</a></li>
+        <li><a href="https://www.youtube.com/@ADE_444" rel="noopener me">YouTube</a></li>
+        <li><a href="https://t.me/ADE444_thedeepunderground" rel="noopener me">Telegram</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sezione" id="forum" aria-labelledby="t-forum">
+    <h2 id="t-forum">Forum</h2>
+    <div class="prosa">
+      <p class="grande">Un ambiente dove le persone appassionate di questi temi possano creare un dibattito sano.</p>
+      <p>Con le fonti, le domande, i dubbi, anche le critiche. Il forum è un gruppo su Telegram, diviso per argomenti: la porta d’ingresso è qui.</p>
+      <p class="entra"><a href="https://t.me/ADE444_thedeepunderground" rel="noopener">Entra nel forum su Telegram</a></p>
+    </div>
+  </section>
+
+  <section class="sezione scrivimi" id="scrivimi" aria-labelledby="t-posta">
+    <h2 id="t-posta">Scrivimi</h2>
+    <p>Sei un lettore e hai trovato qualcosa che nei libri non c’è, o hai un dubbio, una domanda, una critica? Il posto giusto è il <a href="#forum">forum</a>, dove se ne discute insieme. Se non usi Telegram, scrivimi per posta.</p>
+    <p>Sei un autore, o vuoi proporre una collaborazione, anche su YouTube? L’indirizzo è lo stesso.</p>
+    <p class="posta"><a href="mailto:adefamily444@gmail.com">adefamily444@gmail.com</a></p>
+    <div class="altrove">
+      <p class="dove">Tocca una delle due voci e la lettera si apre già intestata</p>
+      <ul class="canali">
+        <li><a href="mailto:adefamily444@gmail.com?subject=Da%20un%20lettore">Scrivo da lettore</a></li>
+        <li><a href="mailto:adefamily444@gmail.com?subject=Proposta%20di%20collaborazione">Propongo una collaborazione</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 <span class="ade">ADE 444</span></footer>
+</body>
+</html>
