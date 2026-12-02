@@ -67,7 +67,10 @@ a:hover { color: var(--fuoco-alto); }
 a:focus-visible { outline: 2px solid var(--fuoco-alto); outline-offset: 4px; }
 .ade { font-family: var(--mostra); }   /* il nome sta sempre nella stessa scrittura */
 
-.apertura { display: grid; justify-items: center; gap: 1.75rem; padding-bottom: 1rem; scroll-margin-top: 4.5rem; }
+.apertura { position: relative; isolation: isolate; display: grid; justify-items: center; gap: 1.75rem; padding-bottom: 1rem; scroll-margin-top: 4.5rem; }
+/* Sugli schermi larghi la scena continua ai due lati dell'immagine: la sua luce, sfumata, fino al nero della pagina.
+   Il fondo è alto quanto la soglia (240) più l'immagine (988), meno il punto in cui si sovrappongono. */
+@media (min-width: 1060px) { .apertura::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto 0; height: 1227px; background: url("fianchi-grotta.jpg") center top / auto 1227px no-repeat; } }
 .apertura img { display: block; width: min(988px, 100%); height: auto; }
 .apertura .nome { display: grid; gap: 0.6rem; justify-items: center; padding: 0 1.25rem; text-align: center; }
 .apertura h1 { font-family: var(--mostra); font-size: clamp(3.6rem, 21vw, 7.5rem); line-height: 1.15; color: var(--fuoco); }
